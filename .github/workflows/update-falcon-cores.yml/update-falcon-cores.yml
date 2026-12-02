@@ -1,0 +1,56 @@
+name: Track Falcon and TT030 core releases
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Refresh core list from upstream
+        run: |
+          python - <<'PY'
+          import csv, json, urllib.request
+          api = 'https://api.github.com/repos/apolkosnik/Falcon_MiSTer/contents/releases?ref=main'
+          req = urllib.request.Request(api, headers={'Accept':'application/vnd.github+json','User-Agent':'Falcon-MiSTer-Downloader-DB'})
+          with urllib.request.urlopen(req, timeout=30) as response:
+              files = json.load(response)
+          names = {item['name'] for item in files if item.get('type') == 'file' and item['name'].endswith('.rbf')}
+          families = [
+              ('Falcon_', 'Falcon 030'),
+              ('FalconFPU_', 'Falcon FPU'),
+              ('Falcon-040all_', 'Falcon 040'),
+              ('Falcon-060all_', 'Falcon 060'),
+              ('TT030_', 'TT030'),
+              ('TT030_et4000_', 'TT030 ET4000'),
+          ]
+          rows = []
+          for prefix, label in families:
+              candidates = [name for name in names if name.startswith(prefix) and not (prefix == 'TT030_' and 'et4000_' in name)]
+              if not candidates:
+                  raise SystemExit(f'No upstream release file found for {label} ({prefix})')
+              latest = sorted(candidates)[-1]
+              url = f'https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/{latest}'
+              rows.append([f'_Computer/{latest}', url, '', '', label])
+          with open('external_files.csv', 'w', newline='', encoding='utf-8') as output:
+              writer = csv.writer(output, lineterminator='\n')
+              writer.writerow(['Path in MiSTer','URL','Size in bytes (optional but recommended)','MD5 Hash (optional but recommended)','Filter Terms (optional)'])
+              writer.writerows(rows)
+          PY
+      - name: Commit manifest when upstream changes
+        run: |
+          if git diff --quiet -- external_files.csv; then
+            echo 'No core filename changes.'
+            exit 0
+          fi
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add external_files.csv
+          git commit -m 'Update Falcon and TT030 core filenames'
+          git push
