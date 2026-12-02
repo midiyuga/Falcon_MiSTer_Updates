@@ -1,1 +1,8 @@
 Path in MiSTer, URL, Size in bytes (optional but recommended), MD5 Hash (optional but recommended), Filter Terms (optional)
+Path in MiSTer,URL,Size in bytes (optional but recommended),MD5 Hash (optional but recommended),Filter Terms (optional)
+_Computer/Falcon_20261124.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/Falcon_20261124.rbf,,,Falcon 030
+_Computer/FalconFPU_20261124.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/FalconFPU_20261124.rbf,,,Falcon FPU
+_Computer/Falcon-040all_20261124b.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/Falcon-040all_20261124b.rbf,,,Falcon 040
+_Computer/Falcon-060all_20261124b.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/Falcon-060all_20261124b.rbf,,,Falcon 060
+_Computer/TT030_20261124.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/TT030_20261124.rbf,,,TT030
+_Computer/TT030_et4000_20261125.rbf,https://raw.githubusercontent.com/apolkosnik/Falcon_MiSTer/main/releases/TT030_et4000_20261125.rbf,,,TT030 ET4000
